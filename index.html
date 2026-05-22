@@ -1,0 +1,187 @@
+<html>
+
+<head>
+<title>Weather Information</title>
+
+<script type="text/javascript">
+
+function validateContactForm(form)
+{
+    if(form.name.value == "")
+    {
+        alert("Error: Name cannot be blank!");
+        form.name.focus();
+        return false;
+    }
+
+    if(form.name.value.length < 8)
+    {
+        alert("Error: Name must contain minimum 8 characters!");
+        form.name.focus();
+        return false;
+    }
+
+    var re = /^[A-Za-z ]+$/;
+
+    if(!re.test(form.name.value))
+    {
+        alert("Error: Name must contain only alphabets!");
+        form.name.focus();
+        return false;
+    }
+
+    if(form.email.value == "")
+    {
+        alert("Error: Email cannot be blank!");
+        form.email.focus();
+        return false;
+    }
+
+    re = /^\w+([.-]?\w+)*@\w+([.-]?\w+)*(\.\w{2,3})+$/;
+
+    if(!re.test(form.email.value))
+    {
+        alert("Error: Invalid Email Address!");
+        form.email.focus();
+        return false;
+    }
+
+    if(form.feedback.value == "")
+    {
+        alert("Error: Feedback cannot be empty!");
+        form.feedback.focus();
+        return false;
+    }
+
+    if(form.feedback.value.length < 10)
+    {
+        alert("Error: Feedback must contain at least 10 characters!");
+        form.feedback.focus();
+        return false;
+    }
+
+    alert("Form submitted successfully!");
+    return true;
+}
+
+</script>
+
+</head>
+
+<body bgcolor="lightblue">
+
+<center>
+<h1><font color="darkblue">Weather Information Page</font></h1>
+<p>Check today's weather details</p>
+</center>
+
+<hr>
+
+<center>
+<img src="https://cdn-icons-png.flaticon.com/512/869/869869.png" width="120" height="120">
+</center>
+
+<br>
+
+<center>
+<table border="2" cellpadding="10" bgcolor="white">
+
+<tr bgcolor="lightyellow">
+<th>City</th>
+<th>Temperature</th>
+<th>Condition</th>
+<th>Humidity</th>
+</tr>
+
+<tr>
+<td>Pune</td>
+<td>28°C</td>
+<td>Sunny</td>
+<td>45%</td>
+</tr>
+
+<tr>
+<td>Mumbai</td>
+<td>30°C</td>
+<td>Cloudy</td>
+<td>60%</td>
+</tr>
+
+<tr>
+<td>Delhi</td>
+<td>26°C</td>
+<td>Windy</td>
+<td>50%</td>
+</tr>
+
+<tr>
+<td>Chennai</td>
+<td>32°C</td>
+<td>Hot</td>
+<td>65%</td>
+</tr>
+
+</table>
+</center>
+
+<br><br>
+
+<center>
+<table border="1" cellpadding="10">
+
+<tr>
+<td><button>Refresh</button></td>
+<td><button>Check Tomorrow</button></td>
+<td><button>Weather Alerts</button></td>
+</tr>
+
+</table>
+</center>
+
+<br>
+
+<center>
+<p><font color="darkgreen">Stay safe and enjoy your day!</font></p>
+</center>
+
+<hr>
+
+<center>
+<h2><font color="darkred">Contact Us</font></h2>
+
+<form onsubmit="return validateContactForm(this);">
+
+<table border="2" cellpadding="10" bgcolor="white">
+
+<tr>
+<td>Name</td>
+<td><input type="text" name="name"></td>
+</tr>
+
+<tr>
+<td>Email</td>
+<td><input type="text" name="email"></td>
+</tr>
+
+<tr>
+<td>Feedback</td>
+<td>
+<textarea name="feedback" rows="5" cols="25"></textarea>
+</td>
+</tr>
+
+<tr>
+<td colspan="2" align="center">
+<input type="submit" value="Submit">
+<input type="reset" value="Reset">
+</td>
+</tr>
+
+</table>
+
+</form>
+
+</center>
+
+</body>
+</html>
